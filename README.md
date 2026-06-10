@@ -15,33 +15,30 @@ Accurate delineation of head and neck tumours from MRI is a critical but labour-
 - U-Net+++ — extended dense connectivity with full-scale feature aggregation
 - nnU-Net — self-configuring framework that adapts preprocessing and architecture to the dataset
 
-**Transfer learning:** All models were initialised with weights pretrained on the BraTS brain tumour dataset and fine-tuned on head and neck MRI, probing how well learned features transfer across anatomical domains.
+**Transfer learning:** The nnU-Net was initialised with weights pretrained on the BraTS brain tumour dataset and fine-tuned on head and neck MRI, probing how well learned features transfer across anatomical domains.
 
----
-
-## Repository Structure
-
-```
-├── modules/
-│   ├── dataloader.py          # Custom dataset class, patch sampling, augmentation pipeline
-│   ├── trainer.py             # Training loop, AMP, loss functions, LR scheduling
-│   ├── evaluation.py          # Dice, HD95, and surface distance metrics
-│   └── architectures/
-│       ├── vanilla_unet.py
-│       ├── attention_unet.py
-│       ├── unet_plusplus.py
-│       ├── unet_plusplus_plus.py
-│       └── nnunet.py
+├── My_Modules/
+│   ├── data_loader.py                  # Custom dataset class and patch sampling
+│   ├── dataloader_nii.py               # NIfTI-specific data loading pipeline
+│   ├── data_loader_with_preprocessing.py  # Preprocessing + augmentation pipeline
+│   ├── unet_trainer.py                 # Training loop, AMP, loss functions, LR scheduling
+│   ├── evaluation.py                   # Dice, HD95, and surface distance metrics
+│   ├── loss.py                         # Combined Dice + Cross-Entropy loss implementations
+│   ├── transfer_helper.py              # BraTS transfer learning utilities
+│   └── Unets/
+│       ├── Unet.py                     # Vanilla U-Net baseline
+│       ├── Attention.py                # Attention U-Net
+│       ├── UnetPlusPlus.py             # U-Net++
+│       ├── Unet3Plus.py                # U-Net+++ (full-scale skip connections)
+│       ├── ResUnet.py                  # Residual U-Net
+│       └── nnUnet.py                   # Self-configuring nnU-Net
 │
-├── training/
-│   ├── training.ipynb         # End-to-end training pipeline with config and logging
-│   ├── visualise_prediction.ipynb   # Slice-level and volumetric prediction visualisation
-│   └── evaluation.ipynb       # Cross-model metrics comparison and statistical analysis
+├── Head_and_Neck_training/
+│   ├── Training.ipynb                  # End-to-end training pipeline with config and logging
+│   ├── model_evaluation.ipynb          # Cross-model metrics comparison and statistical analysis
+│   └── meta_data/                      # Train/val split metadata
 │
-└── predictions/               # Saved model outputs and segmentation masks
-```
-
----
+└── predictions/                        # Saved model outputs and segmentation masks
 
 ## Methods
 
@@ -61,9 +58,9 @@ Accurate delineation of head and neck tumours from MRI is a critical but labour-
 
 - Attention U-Net and U-Net++ outperformed the vanilla baseline in DSC, confirming the benefit of richer skip pathway design for this anatomy.
 - nnU-Net demonstrated strong out-of-the-box performance with minimal manual tuning.
-- Transfer learning from BraTS provided a measurable improvement in early training convergence, even across anatomical domains with significant appearance differences.
+- Transfer learning from BraTS could not perform as well as training head and neck , even across anatomical domains with significant appearance differences.
 
-*(Full quantitative results in `training/evaluation.ipynb`)*
+
 
 ---
 
